@@ -1,0 +1,93 @@
+{
+  "orders": {
+    "1001": {
+      "customer_id": "C-4891",
+      "status": "In Transit",
+      "ETA": "2026-02-15",
+      "carrier": "UPS",
+      "tracking": "UPS12345",
+      "items": [
+        { "sku": "SKU-9921", "name": "Wireless Headphones", "qty": 1, "price": 89.99 }
+      ],
+      "order_date": "2026-02-10",
+      "total": 89.99,
+      "shipping_address": "123 Maple St, Austin, TX 78701"
+    },
+    "1002": {
+      "customer_id": "C-5530",
+      "status": "Delivered",
+      "ETA": "2026-02-12",
+      "delivered_on": "2026-02-12",
+      "carrier": "FedEx",
+      "tracking": "FDX98765",
+      "items": [
+        { "sku": "SKU-3340", "name": "Laptop Stand", "qty": 1, "price": 34.99 },
+        { "sku": "SKU-1120", "name": "USB-C Hub", "qty": 2, "price": 19.99 }
+      ],
+      "order_date": "2026-02-08",
+      "total": 74.97,
+      "shipping_address": "456 Oak Ave, Seattle, WA 98101"
+    },
+    "1003": {
+      "customer_id": "C-7712",
+      "status": "Processing",
+      "ETA": "2026-02-20",
+      "carrier": null,
+      "tracking": null,
+      "items": [
+        { "sku": "SKU-6650", "name": "Mechanical Keyboard", "qty": 1, "price": 129.00 }
+      ],
+      "order_date": "2026-02-14",
+      "total": 129.00,
+      "shipping_address": "789 Pine Rd, Denver, CO 80201"
+    },
+    "1004": {
+      "customer_id": "C-3308",
+      "status": "Return Requested",
+      "ETA": null,
+      "carrier": "USPS",
+      "tracking": "USPS55512",
+      "return_reason": "Item damaged on arrival",
+      "return_status": "Label Sent",
+      "return_initiated": "2026-02-13",
+      "items": [
+        { "sku": "SKU-8803", "name": "Smart Watch", "qty": 1, "price": 199.99 }
+      ],
+      "order_date": "2026-02-05",
+      "total": 199.99,
+      "shipping_address": "321 Birch Blvd, Miami, FL 33101"
+    },
+    "1005": {
+      "customer_id": "C-9921",
+      "status": "Cancelled",
+      "ETA": null,
+      "carrier": null,
+      "tracking": null,
+      "cancel_reason": "Customer requested cancellation",
+      "cancelled_on": "2026-02-11",
+      "refund_status": "Refunded",
+      "refund_amount": 55.00,
+      "items": [
+        { "sku": "SKU-2210", "name": "Bluetooth Speaker", "qty": 1, "price": 55.00 }
+      ],
+      "order_date": "2026-02-09",
+      "total": 55.00,
+      "shipping_address": "654 Cedar Ln, Chicago, IL 60601"
+    },
+    "1006": {
+      "customer_id": "C-4412",
+      "status": "Delayed",
+      "ETA": "2026-02-22",
+      "original_ETA": "2026-02-16",
+      "carrier": "DHL",
+      "tracking": "DHL77441",
+      "delay_reason": "Weather disruption at regional hub",
+      "items": [
+        { "sku": "SKU-5571", "name": "4K Webcam", "qty": 1, "price": 79.99 }
+      ],
+      "order_date": "2026-02-11",
+      "total": 79.99,
+      "shipping_address": "987 Elm St, Boston, MA 02101"
+    }
+  }
+}

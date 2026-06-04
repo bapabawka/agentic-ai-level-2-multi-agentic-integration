@@ -1,0 +1,142 @@
+{
+  "knowledge_base": {
+    "troubleshooting": {
+      "order_not_received": {
+        "id": "KB-001",
+        "title": "Order Not Received",
+        "symptoms": ["Customer says order hasn't arrived", "Tracking shows delivered but customer denies receiving"],
+        "steps": [
+          "Look up order in order_db by order number — confirm status and ETA.",
+          "If status is 'In Transit': share tracking number and carrier name, advise customer to check the carrier's website for real-time updates.",
+          "If status is 'Delayed': acknowledge the delay, provide updated ETA, and apply shipping delay compensation per POL-003.",
+          "If status is 'Delivered' but customer denies receipt: ask customer to check with neighbors, building reception, or safe-drop location.",
+          "If package still not found after 24 hours: initiate lost package claim per POL-003 (lost_package_threshold_days).",
+          "If status is 'Processing' with ETA passed: escalate to fulfillment team (see escalation paths)."
+        ],
+        "resolution_options": ["Share tracking info", "File lost package claim", "Offer replacement", "Issue full refund"],
+        "escalate_if": ["Tracking inactive for 10+ days", "High-value order over $300", "Customer reports repeated non-delivery"]
+      },
+      "wrong_item_received": {
+        "id": "KB-002",
+        "title": "Wrong Item Received",
+        "symptoms": ["Customer received an item different from what was ordered"],
+        "steps": [
+          "Confirm the order details from order_db (items, SKU, description).",
+          "Apologize for the fulfillment error.",
+          "Ask customer to provide a photo of the received item.",
+          "Issue a prepaid return label for the wrong item.",
+          "Dispatch the correct item with expedited shipping at no cost (override shipping fee).",
+          "If correct item is out of stock, offer full refund or store credit with 10% bonus."
+        ],
+        "resolution_options": ["Send correct item (expedited)", "Full refund", "Store credit with 10% bonus"],
+        "escalate_if": ["Customer refuses return label", "Correct item unavailable and customer disputes store credit"]
+      },
+      "damaged_item": {
+        "id": "KB-003",
+        "title": "Item Arrived Damaged",
+        "symptoms": ["Item broken, cracked, or non-functional on arrival"],
+        "steps": [
+          "Confirm delivery date from order_db — damage must be reported within 7 days per POL-001.",
+          "Apologize sincerely and acknowledge the inconvenience.",
+          "Request photo or video evidence of the damage.",
+          "Once evidence confirmed: issue a prepaid return label.",
+          "Offer replacement (expedited) or full refund per customer preference.",
+          "Log damage incident for carrier quality review."
+        ],
+        "resolution_options": ["Expedited replacement", "Full refund"],
+        "escalate_if": ["Report made outside 7-day window (supervisor discretion)", "High-value item over $200"]
+      },
+      "payment_not_processed": {
+        "id": "KB-004",
+        "title": "Payment or Refund Not Received",
+        "symptoms": ["Customer says they were charged but order not confirmed", "Refund not reflecting in account"],
+        "steps": [
+          "For charges without order confirmation: look up customer_id in order_db. If no order found, advise customer to check bank statement for pending vs. settled transactions. Pending charges auto-reverse in 3–5 business days.",
+          "For pending refunds: look up order and confirm refund_status field.",
+          "If refund_status is 'Refunded': confirm it was issued and advise customer of timeline per POL-002 (refund_timeline).",
+          "If refund_status is null or not initiated: verify return was received, then manually trigger refund and log action.",
+          "If timeline has passed and customer still hasn't received funds: escalate to finance team."
+        ],
+        "resolution_options": ["Confirm refund timeline", "Manually trigger refund", "Escalate to finance"],
+        "escalate_if": ["Refund timeline exceeded by 5+ business days", "Duplicate charge reported"]
+      },
+      "account_access_issue": {
+        "id": "KB-005",
+        "title": "Account Login or Access Problems",
+        "symptoms": ["Customer cannot log in", "Password reset email not received", "Account locked"],
+        "steps": [
+          "Ask for email address associated with the account.",
+          "Advise customer to use 'Forgot Password' flow at the login page.",
+          "If reset email not received: check spam/junk folder; confirm email on file is correct.",
+          "If account is locked (3+ failed attempts): agent can unlock account after verifying identity (order number + registered email).",
+          "If customer cannot verify identity: escalate to account security team — do not unlock without verification."
+        ],
+        "resolution_options": ["Guide through password reset", "Unlock account after identity verification"],
+        "escalate_if": ["Customer suspects unauthorized access", "Identity cannot be verified"]
+      },
+      "product_defect_post_delivery": {
+        "id": "KB-006",
+        "title": "Product Stopped Working After Delivery",
+        "symptoms": ["Item worked initially but now malfunctioning", "Hardware failure under normal use"],
+        "steps": [
+          "Check order_db for order date to determine if within 90-day store warranty per POL-005.",
+          "Ask customer to describe the issue and request a short video if possible.",
+          "If within warranty and defect is covered: offer replacement or refund per POL-005.",
+          "If outside store warranty: advise customer to contact the manufacturer directly and provide manufacturer contact if available.",
+          "If customer insists on store resolution outside warranty: escalate to supervisor for goodwill exception review."
+        ],
+        "resolution_options": ["Replacement under warranty", "Refund under warranty", "Refer to manufacturer"],
+        "escalate_if": ["Defect may pose a safety risk", "Request outside warranty window"]
+      }
+    },
+    "escalation_paths": {
+      "fulfillment_team": {
+        "contact": "fulfillment@support.internal",
+        "triggers": ["Order stuck in Processing beyond ETA", "Duplicate shipment sent", "Inventory discrepancy"],
+        "sla_hours": 4
+      },
+      "finance_team": {
+        "contact": "finance@support.internal",
+        "triggers": ["Duplicate charges", "Refund not received after timeline", "High-value refunds over $500"],
+        "sla_hours": 8
+      },
+      "account_security_team": {
+        "contact": "security@support.internal",
+        "triggers": ["Suspected unauthorized account access", "Identity cannot be verified for account unlock"],
+        "sla_hours": 2
+      },
+      "supervisor": {
+        "contact": "supervisor-queue@support.internal",
+        "triggers": [
+          "Refund approval above $100",
+          "Customer threatening legal action or social media escalation",
+          "Repeated contacts for same unresolved issue (3+ contacts)",
+          "Goodwill exception requested outside policy"
+        ],
+        "sla_hours": 1
+      },
+      "carrier_claims": {
+        "UPS": { "portal": "ups.com/claims", "phone": "1-800-742-5877" },
+        "FedEx": { "portal": "fedex.com/us/customer-support/claims", "phone": "1-800-463-3339" },
+        "USPS": { "portal": "usps.com/help/claims.htm", "phone": "1-800-275-8777" },
+        "DHL": { "portal": "dhl.com/en/contact_center.html", "phone": "1-800-225-5345" }
+      }
+    },
+    "agent_guidelines": {
+      "tone": "Empathetic, professional, solution-focused. Always acknowledge the customer's frustration before jumping to resolution steps.",
+      "identity_verification": "Before accessing or modifying any order, confirm: order number AND (registered email OR phone last 4 digits).",
+      "compensation_guidelines": {
+        "delay_over_5_days": "10% discount code on next purchase",
+        "wrong_item": "Expedited replacement at no cost + $10 store credit",
+        "damaged_item": "Expedited replacement or full refund — no questions asked",
+        "multiple_issues_same_order": "Escalate to supervisor for enhanced compensation review"
+      },
+      "do_not": [
+        "Promise a specific delivery date not confirmed by the carrier",
+        "Approve refunds above $100 without supervisor sign-off",
+        "Share other customers' order information",
+        "Unlock accounts without successful identity verification"
+      ]
+    }
+  }
+}
