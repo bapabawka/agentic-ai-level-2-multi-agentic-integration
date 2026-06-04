@@ -1,0 +1,114 @@
+{
+  "policies": {
+    "return_policy": {
+      "id": "POL-001",
+      "title": "Standard Return Policy",
+      "summary": "Customers may return most items within 30 days of delivery for a full refund.",
+      "window_days": 30,
+      "conditions": [
+        "Item must be unused and in original packaging",
+        "Proof of purchase (order number) required",
+        "Digital downloads and gift cards are non-returnable",
+        "Perishable goods cannot be returned"
+      ],
+      "exceptions": {
+        "electronics": {
+          "window_days": 15,
+          "note": "Electronics may be returned within 15 days if unopened. Opened electronics are eligible only if defective."
+        },
+        "apparel": {
+          "window_days": 30,
+          "note": "Must have original tags attached."
+        },
+        "damaged_on_arrival": {
+          "window_days": 7,
+          "note": "Report damage within 7 days of delivery with photo evidence for priority processing."
+        }
+      },
+      "how_to_initiate": "Customer contacts support with order number. Agent verifies eligibility, then issues a prepaid return label via email."
+    },
+    "refund_policy": {
+      "id": "POL-002",
+      "title": "Refund Policy",
+      "summary": "Approved refunds are issued to the original payment method within 5–7 business days.",
+      "refund_timeline": {
+        "credit_card": "5–7 business days",
+        "debit_card": "3–5 business days",
+        "store_credit": "Instant",
+        "bank_transfer": "7–10 business days"
+      },
+      "eligibility_check": {
+        "step_1": "Verify order exists and is within return window",
+        "step_2": "Confirm item condition qualifies (unused/defective/damaged)",
+        "step_3": "Check if payment method supports refund or if store credit applies"
+      },
+      "partial_refunds": {
+        "allowed": true,
+        "conditions": [
+          "Item returned missing accessories",
+          "Item shows signs of use but is within return window",
+          "Bundle order with only partial return"
+        ]
+      },
+      "non_refundable": [
+        "Shipping fees (unless error is on our side)",
+        "Digital products after download",
+        "Customized or personalized items"
+      ],
+      "agent_authority": {
+        "auto_approve_threshold": 100,
+        "note": "Agents may auto-approve refunds up to $100. Amounts above require supervisor confirmation."
+      }
+    },
+    "shipping_policy": {
+      "id": "POL-003",
+      "title": "Shipping & Delivery Policy",
+      "standard_shipping": {
+        "cost": "Free on orders over $50, $5.99 otherwise",
+        "ETA_days": "5–7 business days"
+      },
+      "expedited_shipping": {
+        "cost": "$14.99",
+        "ETA_days": "2–3 business days"
+      },
+      "overnight_shipping": {
+        "cost": "$29.99",
+        "ETA_days": "Next business day (order by 1 PM local time)"
+      },
+      "delay_handling": {
+        "carrier_delay": "Agent should apologize, provide updated tracking, and offer 10% discount on next order if delay exceeds 5 business days.",
+        "lost_package_threshold_days": 10,
+        "lost_package_action": "If tracking shows no movement for 10+ days, initiate lost package claim with carrier and offer replacement or full refund."
+      },
+      "international": {
+        "available": false,
+        "note": "International shipping is currently unavailable. Domestic US orders only."
+      }
+    },
+    "cancellation_policy": {
+      "id": "POL-004",
+      "title": "Order Cancellation Policy",
+      "summary": "Orders may be cancelled at no charge if they have not yet been shipped.",
+      "cancellation_window": "Before shipment label is generated",
+      "post_shipment": "If already shipped, customer must wait for delivery and initiate a return.",
+      "refund_on_cancel": "Full refund issued immediately upon cancellation confirmation.",
+      "how_to_cancel": "Agent looks up order status. If status is 'Processing', cancellation can proceed. If 'In Transit' or later, redirect to return policy."
+    },
+    "warranty_policy": {
+      "id": "POL-005",
+      "title": "Warranty Policy",
+      "summary": "Manufacturer warranties apply to all products. We offer an additional 90-day store warranty.",
+      "store_warranty_days": 90,
+      "coverage": [
+        "Manufacturing defects",
+        "Hardware failure under normal use"
+      ],
+      "not_covered": [
+        "Physical damage caused by customer",
+        "Water damage",
+        "Unauthorized modifications"
+      ],
+      "claim_process": "Customer provides order number and describes defect. Agent may request photo/video evidence. If valid, replacement or refund is issued within 3 business days."
+    }
+  }
+}
